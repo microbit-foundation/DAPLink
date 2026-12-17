@@ -45,11 +45,9 @@
 #ifdef DRAG_N_DROP_SUPPORT
 #include "file_stream.h"
 
-// Reusing the MSC sector buffer from vfs_manager.c to save memory
-// as using both at the same time will break anyway
-extern uint32_t usb_buffer[VFS_SECTOR_SIZE / sizeof(uint32_t)];
-static uint8_t *file_stream_buffer = (uint8_t *)usb_buffer;
-static const uint32_t file_stream_buffer_size = sizeof(usb_buffer);
+// The stream is fed blocks of the vfs sector size, as drag-n-drop does.
+static uint32_t file_stream_buffer_words[VFS_SECTOR_SIZE / sizeof(uint32_t)];
+static uint8_t *const file_stream_buffer = (uint8_t *)file_stream_buffer_words;
 static uint16_t file_stream_buffer_pos = 0;
 #endif
 
